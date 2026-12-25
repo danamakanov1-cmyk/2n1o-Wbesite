@@ -222,7 +222,7 @@
     try {
       const uploaded=await storage.createFile({
         bucketId:BUCKET_ID, fileId:Appwrite.ID.unique(),
-        file:Appwrite.InputFile.fromBlob(file,file.name),
+        file:file,
         permissions:[Appwrite.Permission.read(Appwrite.Role.users())]
       });
       await api("submitScreenshot",{fileId:uploaded.$id,description});
