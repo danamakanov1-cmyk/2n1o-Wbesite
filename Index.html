@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10111b">
+  <title>2N1O — Игровой сервер</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b0d14;--panel:#131725;--panel2:#191f31;--text:#f4f5fb;--muted:#a5abc0;--line:#293047;--a:#8d75ff;--b:#39c7c9;--good:#50d69a}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#28204c 0,transparent 36%),radial-gradient(ellipse at 88% 8%,#123b48 0,transparent 30%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Arial,sans-serif;min-height:100vh}
+    body:before{content:"";position:fixed;inset:-50%;z-index:-1;background:conic-gradient(from 180deg,transparent,#7c5cff16,transparent,#26d6d016,transparent);filter:blur(70px);animation:drift 18s linear infinite}@keyframes drift{to{transform:rotate(360deg)}}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}.top{position:sticky;top:0;z-index:10;background:#0b0d14c9;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff12}.nav{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:72px}.brand{font-weight:900;font-size:25px;letter-spacing:2px;background:linear-gradient(100deg,#fff,#a99aff,#67e5db);background-clip:text;color:transparent}.links{display:flex;gap:8px;flex-wrap:wrap}.links button,.ghost{background:transparent;color:var(--muted);border:1px solid transparent;padding:9px 12px;border-radius:12px;cursor:pointer;font:inherit}.links button:hover,.links button.active,.ghost:hover{color:white;background:#ffffff0b;border-color:#ffffff18}.btn{border:0;border-radius:13px;padding:11px 17px;color:#fff;font-weight:750;background:linear-gradient(110deg,#7257ed,#278fbb);cursor:pointer;box-shadow:0 8px 26px #5744c433}.btn:disabled{opacity:.55;cursor:not-allowed}.hero{padding:76px 0 52px;display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 11px;border:1px solid #ffffff20;background:#ffffff09;border-radius:999px;color:#c9c4ff;font-size:13px}.dot{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 12px var(--good)}h1{font-size:clamp(42px,7vw,76px);line-height:1.02;letter-spacing:-3px;margin:20px 0 16px}.grad{background:linear-gradient(100deg,#b6a8ff,#6be4db 60%,#fff);background-clip:text;color:transparent}.lead{max-width:620px;color:var(--muted);font-size:18px}.hero-card,.panel,.tile{background:linear-gradient(145deg,#191f31ed,#111522ed);border:1px solid #ffffff17;border-radius:22px;box-shadow:0 20px 70px #0005}.hero-card{padding:25px;position:relative;overflow:hidden}.hero-card:after{content:"";position:absolute;width:220px;height:220px;right:-90px;top:-100px;background:#8068ff55;filter:blur(55px);border-radius:50%}.server-ip{font:700 clamp(20px,3vw,28px) ui-monospace,monospace;letter-spacing:.5px;word-break:break-all}.muted{color:var(--muted)}.small{font-size:13px}.section{padding:28px 0 54px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:20px}.section h2{font-size:30px;margin:0 0 5px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.tile{padding:20px;min-height:150px}.tile h3{margin:8px 0}.tile p{color:var(--muted);margin:0}.icon{font-size:25px}.page{display:none;padding:38px 0 70px}.page.active{display:block}.panel{padding:24px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:13px;color:#c5c9d8}input,textarea{width:100%;border:1px solid #343c55;border-radius:12px;background:#0c101b;color:#fff;padding:12px 13px;font:inherit;outline:none}input:focus,textarea:focus{border-color:#8d75ff;box-shadow:0 0 0 3px #8d75ff22}.hint{font-size:12px;color:var(--muted)}.notice{margin-top:14px;padding:11px 13px;border-radius:12px;background:#ffffff09;color:var(--muted);font-size:13px}.status{margin-top:13px;min-height:22px;color:#a8e8d0;font-size:14px}.tabs{display:flex;gap:8px;margin-bottom:16px}.tabs button{flex:1}.hidden{display:none!important}.profile-line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.pill{display:inline-block;padding:5px 10px;border:1px solid #ffffff20;border-radius:999px;color:#c7c2ff;font-size:12px}.footer{border-top:1px solid #ffffff12;padding:25px 0;color:var(--muted);font-size:13px}.empty{padding:28px;text-align:center;border:1px dashed #46506b;border-radius:16px;color:var(--muted)}.shop-card{display:flex;flex-direction:column;gap:8px}.price{font-weight:800;color:#8ce5d2}.copyrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    /* Небольшое обновление оформления */
+    .top{background:rgba(9,11,19,.88);border-bottom-color:#8d75ff2b}
+    .nav{min-height:76px}
+    .links button{transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
+    .links button:hover{transform:translateY(-1px)}
+    .btn{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+    .btn:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.1);box-shadow:0 12px 30px #5744c455}
+    .ghost{transition:background .18s ease,border-color .18s ease,color .18s ease}
+    .hero{padding-top:84px;padding-bottom:62px}
+    .hero-card,.panel,.tile{border-color:#ffffff20;box-shadow:0 18px 55px #0004;backdrop-filter:blur(8px)}
+    .tile{transition:transform .2s ease,border-color .2s ease,background .2s ease}
+    .tile:hover{transform:translateY(-3px);border-color:#8d75ff66;background:linear-gradient(145deg,#202640f2,#141a2af2)}
+    .section h2,.page>h2{letter-spacing:-.7px}
+    input,textarea{transition:border-color .18s ease,box-shadow .18s ease}
+    input[type=file]{padding:10px;background:#101522}
+    input[type=file]::file-selector-button{border:0;border-radius:9px;padding:8px 12px;margin-right:12px;background:#292448;color:#e8e3ff;font-weight:650;cursor:pointer}
+    .notice{border:1px solid #ffffff12;background:#ffffff08}
+    .empty{background:#ffffff05}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:48px}.grid{grid-template-columns:1fr 1fr}.links{display:none}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}@media(max-width:520px){.grid{grid-template-columns:1fr}.nav{min-height:62px}.hero-card{padding:20px}}
+  </style>
+</head>
+<body>
+<header class="top"><div class="wrap nav">
+  <a class="brand" href="#" data-page="home">2N1O</a>
+  <nav class="links" aria-label="Навигация">
+    <button class="active" data-page="home">Главная</button><button data-page="news">Новости</button><button data-page="shop">Магазин</button><button data-page="about">О сервере</button><button data-page="rules">Правила</button><button data-page="gallery">Скриншоты</button><button id="adminNav" class="hidden" data-page="admin">Админ-панель</button>
+  </nav>
+  <button class="btn" id="accountButton">Войти</button>
+</div></header>
+<main class="wrap">
+  <section class="page active" id="page-home">
+    <div class="hero">
+      <div><span class="eyebrow"><span class="dot"></span> Игровой сервер Minecraft</span><h1>ТВОЙ МИР.<br><span class="grad">ТВОИ ПРАВИЛА.</span></h1><p class="lead">Новости сервера, скриншоты игроков, правила и всё важное о 2N1O в одном месте.</p><div class="copyrow"><button class="btn" id="copyIp">Скопировать IP</button><span class="muted small" id="copyStatus">IP: 2n1o.mcgg.win</span></div></div>
+      <div class="hero-card"><span class="pill">2N1O NETWORK</span><h2>Добро пожаловать</h2><p class="muted">Следи за обновлениями, делись своими постройками и проверяй последние новости.</p><div style="height:1px;background:var(--line);margin:20px 0"></div><div class="small muted">АДРЕС СЕРВЕРА</div><div class="server-ip">2n1o.mcgg.win</div><p class="small muted">Java Edition · Версию уточняй в информации сервера.</p></div>
+    </div>
+    <div class="section"><div class="section-head"><div><h2>Разделы сервера</h2><div class="muted">Всё необходимое для игроков 2N1O</div></div></div><div class="grid">
+      <div class="tile"><div class="icon">📰</div><h3>Новости</h3><p>Обновления, события и объявления проекта.</p></div><div class="tile"><div class="icon">🛒</div><h3>Магазин</h3><p>Пока демонстрационный каталог без оплаты.</p></div><div class="tile"><div class="icon">📸</div><h3>Галерея</h3><p>Скриншоты игроков после проверки модератором.</p></div>
+    </div></div>
+  </section>
+
+  <section class="page" id="page-news"><div class="section-head"><div><h2>Новости</h2><div class="muted">Последние события 2N1O</div></div></div><div id="newsList" class="grid"><div class="empty">Загрузка новостей...</div></div></section>
+  <section class="page" id="page-shop"><div class="section-head"><div><h2>Магазин</h2><div class="muted">Демонстрационная витрина. Покупки пока отключены.</div></div></div><div class="grid">
+    <div class="tile shop-card"><div class="icon">⚔️</div><h3>Набор путешественника</h3><p>Пример товара для будущего магазина.</p><div class="price">250 монет</div><button class="ghost" disabled>Скоро будет доступно</button></div>
+    <div class="tile shop-card"><div class="icon">✨</div><h3>Особый талисман</h3><p>Демонстрационная карточка предмета.</p><div class="price">500 монет</div><button class="ghost" disabled>Скоро будет доступно</button></div>
+    <div class="tile shop-card"><div class="icon">🎨</div><h3>Косметический предмет</h3><p>Пример оформления товара.</p><div class="price">150 монет</div><button class="ghost" disabled>Скоро будет доступно</button></div>
+  </div></section>
+  <section class="page" id="page-about"><h2>О сервере</h2><div class="panel"><h3>2N1O — Two Old, One New</h3><p class="muted">2N1O — игровой проект, объединяющий знакомую атмосферу Minecraft и новые идеи. Здесь будут публиковаться новости, правила и работы игроков.</p><p><b>IP:</b> 2n1o.mcgg.win</p></div></section>
+  <section class="page" id="page-rules"><h2>Правила</h2><div class="panel"><ol><li>Уважай других игроков.</li><li>Запрещены угрозы, травля и публикация чужих личных данных.</li><li>Не используй уязвимости сайта для нарушения его работы.</li><li>Не размещай рекламу без разрешения администрации.</li><li>Публикуй только собственные скриншоты или изображения, на которые у тебя есть разрешение.</li><li>Соблюдай указания администрации сервера.</li></ol><p class="muted small">Окончательная версия правил сервера будет добавлена администрацией.</p></div></section>
+  <section class="page" id="page-gallery"><div class="section-head"><div><h2>Скриншоты игроков</h2><div class="muted">Здесь появляются работы, одобренные модераторами.</div></div></div><div id="galleryList" class="grid"><div class="empty">Загрузка галереи...</div></div></section>
+
+  <section class="page" id="page-account">
+    <div class="section-head"><div><h2>Аккаунт 2N1O</h2><div class="muted">Вход или регистрация.</div></div></div>
+    <div class="panel" id="authPanel">
+      <div class="tabs"><button class="btn" id="showLogin">Вход</button><button class="ghost" id="showRegister">Регистрация</button></div>
+      <form id="loginForm"><div class="form-grid"><div class="field full"><label for="loginEmail">Электронная почта</label><input id="loginEmail" type="email" autocomplete="email" required></div><div class="field full"><label for="loginPassword">Пароль</label><input id="loginPassword" type="password" autocomplete="current-password" required></div></div><button class="btn" type="submit">Войти</button></form>
+      <form id="registerForm" class="hidden"><div class="form-grid"><div class="field full"><label for="regEmail">Электронная почта</label><input id="regEmail" type="email" autocomplete="email" required></div><div class="field"><label for="regPassword">Пароль</label><input id="regPassword" type="password" minlength="8" autocomplete="new-password" required></div><div class="field"><label for="regPassword2">Повтори пароль</label><input id="regPassword2" type="password" minlength="8" autocomplete="new-password" required></div><div class="field full"><label for="regNick">Minecraft-ник <span class="muted">(необязательно)</span></label><input id="regNick" type="text" maxlength="32" placeholder="Например, mushroom3000" autocomplete="off"><span class="hint">Если не укажешь ник, под скриншотом будет отображаться «-».</span></div></div><div class="notice">Создавая аккаунт, ты соглашаешься соблюдать правила 2N1O.</div><p class="hint">Пароль должен содержать не менее 8 символов.</p><button class="btn" type="submit">Создать аккаунт</button></form>
+      <div class="status" id="authStatus" role="status"></div>
+    </div>
+    <div class="panel hidden" id="profilePanel"><div class="profile-line"><div><span class="pill">ЛИЧНЫЙ КАБИНЕТ</span><h3 id="profileEmail">Аккаунт</h3><div class="muted small" id="profileId"></div><div class="pill" id="profileRole">USER</div></div><button class="ghost" id="logoutButton">Выйти</button></div><div style="height:1px;background:var(--line);margin:20px 0"></div><form id="profileForm"><div class="field"><label for="profileNick">Minecraft-ник (необязательно)</label><input id="profileNick" maxlength="32" placeholder="Оставь пустым, если не хочешь указывать ник"><span class="hint">Под скриншотами без ника будет отображаться «-».</span></div><p><button class="btn" type="submit">Сохранить ник</button></p></form><div style="height:1px;background:var(--line);margin:20px 0"></div>
+      <h3>Загрузить скриншот</h3>
+      <form id="uploadForm"><div class="form-grid">
+        <div class="field full"><label for="shotFile">Изображение (JPG, PNG или WebP, до 5 МБ)</label><input id="shotFile" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required></div>
+        <div class="field full"><label for="shotDescription">Описание (необязательно)</label><textarea id="shotDescription" maxlength="500" rows="3" placeholder="Расскажи, что изображено на скриншоте"></textarea></div>
+      </div><p class="hint">Скриншот сначала попадёт на проверку. В галерее он появится только после одобрения.</p><button class="btn" type="submit" id="uploadButton">Отправить на проверку</button></form>
+      <div class="status" id="uploadStatus" role="status"></div>
+      <div class="status" id="profileStatus" role="status"></div></div>
+  </section>
+
+  <section class="page" id="page-admin">
+    <div class="section-head"><div><h2>Админ-панель</h2><div class="muted">Проверка скриншотов и публикация новостей.</div></div></div>
+    <div class="panel"><h3>Ожидают проверки</h3><div id="pendingList" class="grid"><div class="empty">Загрузка...</div></div></div>
+    <div class="panel" style="margin-top:18px"><h3>Опубликовать новость</h3>
+      <form id="newsForm"><div class="form-grid">
+        <div class="field full"><label for="newsTitle">Заголовок</label><input id="newsTitle" maxlength="120" required></div>
+        <div class="field full"><label for="newsContent">Текст новости</label><textarea id="newsContent" maxlength="10000" rows="6" required></textarea></div>
+      </div><p><button class="btn" type="submit">Опубликовать</button></p></form><div class="status" id="newsStatus" role="status"></div>
+    </div>
+  </section>
+</main>
+<footer class="footer"><div class="wrap">© 2026 2N1O · Игровой сервер Minecraft</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/appwrite@29.0.0"></script>
+<script>
+(() => {
+  const PROJECT_ID = "6b2c00f9001f319a2ab7";
+  const ENDPOINT = "https://fra.cloud.appwrite.io/v1";
+  const BUCKET_ID = "screenshots";
+  const FUNCTION_ID = "2n1o-api";
+  const client = new Appwrite.Client().setEndpoint(ENDPOINT).setProject(PROJECT_ID);
+  const account = new Appwrite.Account(client);
+  const storage = new Appwrite.Storage(client);
+  const functions = new Appwrite.Functions(client);
+  const $ = id => document.getElementById(id);
+  let currentUser = null, currentRole = "USER";
+
+  function status(id, message, error=false) {
+    const el=$(id); if(!el) return;
+    el.textContent=message; el.style.color=error?"#ff9b9b":"#a8e8d0";
+  }
+  async function api(action, data={}) {
+    const execution=await functions.createExecution({
+      functionId:FUNCTION_ID, body:JSON.stringify({action,...data}), async:false
+    });
+    let result={};
+    try { result=JSON.parse(execution.responseBody || "{}"); } catch {}
+    if(execution.responseStatusCode>=400 || result.ok===false)
+      throw new Error(result.error || execution.responseBody || "Ошибка серверной функции.");
+    return result;
+  }
+  function showPage(name) {
+    document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+    const page=$("page-"+name); if(page) page.classList.add("active");
+    document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+    window.scrollTo({top:0,behavior:"smooth"});
+    if(name==="gallery") loadGallery();
+    if(name==="news") loadNews();
+    if(name==="admin") loadPending();
+  }
+  document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+  $("accountButton").addEventListener("click",()=>showPage("account"));
+  $("copyIp").addEventListener("click",async()=>{
+    try { await navigator.clipboard.writeText("2n1o.mcgg.win"); $("copyStatus").textContent="IP скопирован!"; }
+    catch { $("copyStatus").textContent="IP: 2n1o.mcgg.win"; }
+  });
+  function authMode(mode) {
+    $("loginForm").classList.toggle("hidden",mode!=="login");
+    $("registerForm").classList.toggle("hidden",mode!=="register");
+    $("showLogin").className=mode==="login"?"btn":"ghost";
+    $("showRegister").className=mode==="register"?"btn":"ghost";
+    status("authStatus","");
+  }
+  $("showLogin").addEventListener("click",()=>authMode("login"));
+  $("showRegister").addEventListener("click",()=>authMode("register"));
+
+  async function refreshUser() {
+    try {
+      currentUser=await account.get();
+      const prefs=await account.getPrefs();
+      const profile=await api("profile");
+      currentRole=profile.role || "USER";
+      $("authPanel").classList.add("hidden"); $("profilePanel").classList.remove("hidden");
+      $("accountButton").textContent="Мой аккаунт";
+      $("profileEmail").textContent=currentUser.email;
+      $("profileId").textContent="ID: "+currentUser.$id;
+      $("profileNick").value=typeof prefs.minecraftNick==="string"?prefs.minecraftNick:"";
+      $("profileRole").textContent=currentRole;
+      $("adminNav").classList.toggle("hidden",!["MODERATOR","OWNER"].includes(currentRole));
+    } catch {
+      currentUser=null; currentRole="USER";
+      $("authPanel").classList.remove("hidden"); $("profilePanel").classList.add("hidden");
+      $("accountButton").textContent="Войти"; $("adminNav").classList.add("hidden");
+    }
+  }
+
+  $("registerForm").addEventListener("submit",async e=>{
+    e.preventDefault();
+    const email=$("regEmail").value.trim(), password=$("regPassword").value;
+    const password2=$("regPassword2").value, nick=$("regNick").value.trim();
+    if(password!==password2){status("authStatus","Пароли не совпадают.",true);return;}
+    if(nick.length>32){status("authStatus","Minecraft-ник должен быть не длиннее 32 символов.",true);return;}
+    const button=$("registerForm").querySelector("button[type=submit]");
+    button.disabled=true; status("authStatus","Создаём аккаунт...");
+    try {
+      await account.create({userId:Appwrite.ID.unique(),email,password});
+      await account.createEmailPasswordSession({email,password});
+      await account.updatePrefs({minecraftNick:nick});
+      await refreshUser(); status("profileStatus","Аккаунт создан. Добро пожаловать в 2N1O!");
+    } catch(err) { status("authStatus",err.message||"Не удалось создать аккаунт.",true); }
+    finally { button.disabled=false; }
+  });
+
+  $("loginForm").addEventListener("submit",async e=>{
+    e.preventDefault();
+    const email=$("loginEmail").value.trim(), password=$("loginPassword").value;
+    const button=$("loginForm").querySelector("button[type=submit]");
+    button.disabled=true; status("authStatus","Выполняем вход...");
+    try {
+      await account.createEmailPasswordSession({email,password});
+      await refreshUser(); status("profileStatus","Ты вошёл в аккаунт.");
+    } catch(err) { status("authStatus",err.message||"Не удалось войти.",true); }
+    finally { button.disabled=false; }
+  });
+
+  $("profileForm").addEventListener("submit",async e=>{
+    e.preventDefault();
+    const nick=$("profileNick").value.trim();
+    if(nick.length>32){status("profileStatus","Ник длиннее 32 символов.",true);return;}
+    try {
+      await account.updatePrefs({minecraftNick:nick});
+      await api("updateNick",{minecraftNick:nick});
+      status("profileStatus","Игровой ник сохранён.");
+    } catch(err) { status("profileStatus",err.message||"Не удалось сохранить ник.",true); }
+  });
+
+  $("uploadForm").addEventListener("submit",async e=>{
+    e.preventDefault();
+    if(!currentUser){status("uploadStatus","Сначала войди в аккаунт.",true);return;}
+    const file=$("shotFile").files[0], description=$("shotDescription").value.trim();
+    if(!file){status("uploadStatus","Выбери изображение.",true);return;}
+    if(file.size>5*1024*1024){status("uploadStatus","Файл больше 5 МБ.",true);return;}
+    if(!["image/jpeg","image/png","image/webp"].includes(file.type)){status("uploadStatus","Поддерживаются JPG, PNG и WebP.",true);return;}
+    const button=$("uploadButton"); button.disabled=true; status("uploadStatus","Загружаем изображение...");
+    try {
+      const uploaded=await storage.createFile({
+        bucketId:BUCKET_ID, fileId:Appwrite.ID.unique(),
+        file:Appwrite.InputFile.fromBlob(file,file.name),
+        permissions:[Appwrite.Permission.read(Appwrite.Role.users())]
+      });
+      await api("submitScreenshot",{fileId:uploaded.$id,description});
+      $("uploadForm").reset(); status("uploadStatus","Скриншот отправлен на проверку модераторам.");
+    } catch(err) { status("uploadStatus",err.message||"Не удалось отправить скриншот.",true); }
+    finally { button.disabled=false; }
+  });
+
+  const esc = v => String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  async function loadGallery() {
+    const box=$("galleryList"); box.innerHTML='<div class="empty">Загрузка галереи...</div>';
+    try {
+      const result=await api("listGallery");
+      if(!result.rows?.length){box.innerHTML='<div class="empty">Пока нет одобренных скриншотов.</div>';return;}
+      box.innerHTML="";
+      for(const row of result.rows) {
+        const card=document.createElement("article"); card.className="tile";
+        const image=storage.getFileView({bucketId:BUCKET_ID,fileId:row.fileId});
+        card.innerHTML=`<img src="${image}" alt="Скриншот игрока" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:13px"><h3>${esc(row.minecraftNick||"-")}</h3><p>${esc(row.description||"")}</p>`;
+        box.appendChild(card);
+      }
+    } catch(err) { box.innerHTML=`<div class="empty">Не удалось загрузить галерею: ${esc(err.message)}</div>`; }
+  }
+  async function loadNews() {
+    const box=$("newsList"); box.innerHTML='<div class="empty">Загрузка новостей...</div>';
+    try {
+      const result=await api("listNews");
+      if(!result.rows?.length){box.innerHTML='<div class="empty">Новостей пока нет.</div>';return;}
+      box.innerHTML="";
+      for(const row of result.rows) {
+        const card=document.createElement("article"); card.className="tile";
+        card.innerHTML=`<h3>${esc(row.title)}</h3><p style="white-space:pre-wrap">${esc(row.content)}</p><div class="hint" style="margin-top:12px">${new Date(row.$createdAt).toLocaleString("ru-RU")}</div>`;
+        box.appendChild(card);
+      }
+    } catch(err) { box.innerHTML=`<div class="empty">Не удалось загрузить новости: ${esc(err.message)}</div>`; }
+  }
+  async function loadPending() {
+    const box=$("pendingList");
+    if(!["MODERATOR","OWNER"].includes(currentRole)){box.innerHTML='<div class="empty">Нет доступа.</div>';return;}
+    box.innerHTML='<div class="empty">Загрузка заявок...</div>';
+    try {
+      const result=await api("listPending");
+      if(!result.rows?.length){box.innerHTML='<div class="empty">Новых скриншотов нет.</div>';return;}
+      box.innerHTML="";
+      for(const row of result.rows) {
+        const card=document.createElement("article"); card.className="tile";
+        const image=storage.getFileView({bucketId:BUCKET_ID,fileId:row.fileId});
+        card.innerHTML=`<img src="${image}" alt="На проверке" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:13px"><h3>${esc(row.minecraftNick||"-")}</h3><p>${esc(row.description||"")}</p><p class="hint">Автор ID: ${esc(row.userId)}</p><div class="copyrow"><button class="btn approve">Одобрить</button><button class="ghost reject">Отклонить</button></div><div class="status"></div>`;
+        card.querySelector(".approve").addEventListener("click",()=>moderate(row.$id,"approved",card));
+        card.querySelector(".reject").addEventListener("click",()=>moderate(row.$id,"rejected",card));
+        box.appendChild(card);
+      }
+    } catch(err) { box.innerHTML=`<div class="empty">Ошибка: ${esc(err.message)}</div>`; }
+  }
+  async function moderate(rowId,decision,card) {
+    const buttons=card.querySelectorAll("button"); buttons.forEach(b=>b.disabled=true);
+    try {
+      await api("moderate",{rowId,decision,reviewComment:""}); card.remove();
+      if(!$("pendingList").children.length) $("pendingList").innerHTML='<div class="empty">Новых скриншотов нет.</div>';
+    } catch(err) { card.querySelector(".status").textContent=err.message; buttons.forEach(b=>b.disabled=false); }
+  }
+  $("newsForm").addEventListener("submit",async e=>{
+    e.preventDefault();
+    try {
+      await api("createNews",{title:$("newsTitle").value.trim(),content:$("newsContent").value.trim()});
+      $("newsForm").reset(); status("newsStatus","Новость опубликована."); loadNews();
+    } catch(err) { status("newsStatus",err.message||"Не удалось опубликовать новость.",true); }
+  });
+  $("logoutButton").addEventListener("click",async()=>{
+    try { await account.deleteSession({sessionId:"current"}); await refreshUser(); showPage("home"); }
+    catch(err) { status("profileStatus",err.message||"Не удалось выйти.",true); }
+  });
+
+  refreshUser();
+  loadNews();
+  loadGallery();
+})();
+</script>
+</body>
+</html>
