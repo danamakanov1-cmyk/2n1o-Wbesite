@@ -50,7 +50,7 @@
   <section class="page active" id="page-home">
     <div class="hero">
       <div><span class="eyebrow"><span class="dot"></span> Игровой сервер Minecraft</span><h1>ТВОЙ МИР.<br><span class="grad">ТВОИ ПРАВИЛА.</span></h1><p class="lead">Новости, скриншоты игроков и всё важное о сервере 2N1O.</p><div class="copyrow"><button class="btn" id="copyIp">Скопировать IP</button><span class="muted small" id="copyStatus">IP: 2n1o.mcgg.win</span></div></div>
-      <div class="hero-card"><span class="pill">2N1O NETWORK</span><h2>Добро пожаловать</h2><p class="muted">Следи за обновлениями, делись своими постройками и проверяй последние новости.</p><div style="height:1px;background:var(--line);margin:20px 0"></div><div class="small muted">АДРЕС СЕРВЕРА</div><div class="server-ip">2n1o.mcgg.win</div><p class="small muted">Java Edition · Версию уточняй в информации сервера.</p></div>
+      <div class="hero-card"><span class="pill">2N1O NETWORK</span><h2>Добро пожаловать</h2><p class="muted">Следи за обновлениями, делись своими постройками и проверяй последние новости.</p><div style="height:1px;background:var(--line);margin:20px 0"></div><div class="small muted">АДРЕС СЕРВЕРА</div><div class="server-ip">2n1o.mcgg.win</div><p class="small muted">Java Edition · Поддержка версий 1.10–26.3.</p></div>
     </div>
     <div class="section"><div class="section-head"><div><h2>Разделы сервера</h2><div class="muted">Всё необходимое для игроков 2N1O</div></div></div><div class="grid">
       <div class="tile"><div class="icon">📰</div><h3>Новости</h3><p>Обновления, события и объявления проекта.</p></div><div class="tile"><div class="icon">🛒</div><h3>Магазин</h3><p>Пока демонстрационный каталог без оплаты.</p></div><div class="tile"><div class="icon">📸</div><h3>Галерея</h3><p>Скриншоты игроков после проверки модератором.</p></div>
@@ -65,10 +65,11 @@
       <article class="tile shop-card rank-card featured-rank"><div class="rank-art wither-art">☠</div><span class="pill">Навсегда</span><h3>Ранг Визер · навсегда</h3><p>Постоянный ранг Визер без срока окончания.</p><div class="shop-bottom"><div class="price">$15.00</div><button class="btn demo-buy">Скоро купить</button></div></article>
     </div>
     <div class="section-head donate-head"><div><h2>Поддержать 2N1O</h2><div class="muted">Добровольное пожертвование на развитие сервера. Сейчас это только демонстрация.</div></div></div>
-    <div class="grid donation-grid">
-      <article class="tile shop-card"><div class="icon">💠</div><h3>Небольшая поддержка</h3><p>Помочь проекту развиваться.</p><div class="price">$1.00</div><button class="ghost demo-donate">Пожертвовать · демо</button></article>
-      <article class="tile shop-card"><div class="icon">🚀</div><h3>Поддержка проекта</h3><p>Вклад в развитие 2N1O.</p><div class="price">$5.00</div><button class="ghost demo-donate">Пожертвовать · демо</button></article>
-      <article class="tile shop-card"><div class="icon">🌌</div><h3>Большая поддержка</h3><p>Спасибо за помощь серверу.</p><div class="price">$10.00</div><button class="ghost demo-donate">Пожертвовать · демо</button></article>
+    <div class="panel" style="max-width:680px">
+      <div class="icon">💠</div><h3>Своя сумма пожертвования</h3>
+      <p class="muted">Выбери любую сумму от $0.01 до $1,000.00. Это демонстрация интерфейса: платёж не создаётся.</p>
+      <div class="field" style="margin:18px 0"><label for="donationAmount">Сумма в долларах США</label><input id="donationAmount" type="number" min="0.01" max="1000" step="0.01" value="1.00" inputmode="decimal"><span class="hint">Минимум $0.01 · Максимум $1,000.00</span></div>
+      <div class="shop-bottom"><div class="price" id="donationPreview">$1.00</div><button class="btn" id="customDonate">Пожертвовать · демо</button></div>
     </div><div class="notice" id="shopDemoStatus">Все кнопки пока демонстрационные: деньги не списываются и платежи не создаются.</div>
   </section>
   <section class="page" id="page-about">
@@ -79,7 +80,7 @@
       <article class="tile"><div class="icon">⚒️</div><h3>Свобода действий</h3><p>PvP, рейды, ловушки и конкуренция являются частью анархичного формата. Здесь нет привычных команд для телепортации домой или к игрокам.</p></article>
       <article class="tile"><div class="icon">🧩</div><h3>Свой характер</h3><p>Кастомные предметы, талисманы, текстуры и игровые механики постепенно формируют отдельный стиль 2N1O.</p></article>
     </div>
-    <div class="panel about-info"><h3>Подключение</h3><div class="server-ip">2n1o.mcgg.win</div><p class="muted">Minecraft Java Edition · Актуальную поддерживаемую версию смотри в объявлении сервера.</p><button class="btn" id="aboutCopyIp">Скопировать IP</button><span class="status" id="aboutCopyStatus"></span></div>
+    <div class="panel about-info"><h3>Подключение</h3><div class="server-ip">2n1o.mcgg.win</div><p class="muted">Minecraft Java Edition · Поддерживаемые версии: 1.10–26.3.</p><button class="btn" id="aboutCopyIp">Скопировать IP</button><span class="status" id="aboutCopyStatus"></span></div>
   </section>
   <section class="page" id="page-rules"><h2>Правила сервера</h2><p class="muted">2N1O — анархия. Большинство игровых способов выживания не ограничивается правилами.</p><div class="rules-grid">
     <div class="panel rule-panel"><span class="pill">ЗАПРЕЩЕНО</span><h3>Безопасность и честность вне игры</h3><ul><li>Доксинг, публикация чужих личных данных и угрозы реальной жизни.</li><li>Краши сервера, намеренные лаг-машины, атаки на инфраструктуру и попытки вывести сервер из строя.</li><li>Скам и мошенничество с реальными деньгами, обман при продаже аккаунтов или услуг за пределами игры.</li><li>Кража аккаунтов, фишинг, вредоносные ссылки и попытки получить чужой доступ.</li><li>Взлом сайта, Appwrite или других сервисов проекта.</li></ul></div>
@@ -146,7 +147,11 @@
   }
   $("galleryUploadButton").addEventListener("click",()=>{ if(!currentUser){showPage("account");authMode("login");status("authStatus","Войди в аккаунт, чтобы отправить скриншот.");return;} $("galleryUploadPanel").classList.toggle("hidden"); });
   $("cancelUpload").addEventListener("click",()=>$("galleryUploadPanel").classList.add("hidden"));
-  document.querySelectorAll(".demo-buy,.demo-donate").forEach(button=>button.addEventListener("click",()=>status("shopDemoStatus","Демонстрация: покупка и пожертвование пока не принимаются. Деньги не списаны."))); 
+  document.querySelectorAll(".demo-buy").forEach(button=>button.addEventListener("click",()=>status("shopDemoStatus","Демонстрация: покупка пока отключена. Деньги не списаны.")));
+  const donationInput=$("donationAmount"), donationPreview=$("donationPreview");
+  function updateDonationPreview(){ const n=Number(donationInput.value); donationPreview.textContent=Number.isFinite(n)?`$${Math.min(1000,Math.max(0,n)).toFixed(2)}`:"$0.00"; }
+  donationInput.addEventListener("input",updateDonationPreview);
+  $("customDonate").addEventListener("click",()=>{const amount=Number(donationInput.value);if(!Number.isFinite(amount)||amount<0.01||amount>1000){status("shopDemoStatus","Укажи сумму от $0.01 до $1,000.00.",true);return;}status("shopDemoStatus",`Демо-пожертвование на $${amount.toFixed(2)}. Это только тест: платёж не создан, деньги не списаны.`);});
   $("aboutCopyIp").addEventListener("click",async()=>{try{await navigator.clipboard.writeText("2n1o.mcgg.win");status("aboutCopyStatus","IP скопирован!");}catch{status("aboutCopyStatus","IP: 2n1o.mcgg.win");}});
 
   function showPage(name) {
